@@ -1,0 +1,122 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Hermes Agent",
+        "description": "Gib die Verbindungsdaten deiner Hermes-Agent-Instanz ein.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "profile": "Profil",
+          "profile_route": "Routentyp des Profils",
+          "api_key": "API-Schlüssel",
+          "use_ssl": "HTTPS verwenden",
+          "verify_ssl": "SSL-Zertifikat überprüfen"
+        },
+        "data_description": {
+          "profile": "Optionaler Routenname. Add-on-Namen bestehen aus Buchstaben, Zahlen und einzelnen Unterstrichen; native Namen folgen den kleingeschriebenen Hermes-Profil-IDs. Leer lassen für die Root-API.",
+          "profile_route": "Das Home-Assistant-Add-on verwendet /profile/<name>; der native Hermes-Multiplexer verwendet /p/<name>. Ein leeres Profil verwendet immer die Root-API.",
+          "api_key": "API-Schlüssel. Native Multiplexer-Routen benötigen den eigenen API-Schlüssel des ausgewählten Profils."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung zu Hermes Agent nicht möglich. Prüfe Host, Port, Routentyp des Profils und Profil.",
+      "invalid_auth": "Ungültiger API-Schlüssel.",
+      "invalid_host": "Ungültiger Host. Gib nur einen DNS-Namen oder eine IP-Adresse ein, ohne Schema, Pfad, Benutzerinfo, Query oder Fragment.",
+      "invalid_profile": "Ungültiges Profil für den ausgewählten Routentyp. Add-on-Profile bestehen aus Buchstaben, Zahlen und einzelnen Unterstrichen; native Profile bestehen aus Kleinbuchstaben, Zahlen, Bindestrichen und Unterstrichen.",
+      "invalid_profile_route": "Ungültiger Routentyp des Profils. Wähle Home-Assistant-Add-on oder nativen Hermes-Multiplexer.",
+      "unknown": "Ein unerwarteter Fehler ist aufgetreten."
+    },
+    "abort": {
+      "already_configured": "Dieser Hermes-Agent-Endpunkt und dieses Profil sind bereits konfiguriert."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "api_connectivity": {
+        "name": "API-Konnektivität"
+      },
+      "processing_conversation": {
+        "name": "Konversation wird verarbeitet"
+      }
+    },
+    "sensor": {
+      "health": {
+        "name": "Zustand",
+        "state": {
+          "ok": "OK",
+          "degraded": "Eingeschränkt"
+        }
+      },
+      "api_latency": {
+        "name": "API-Latenz"
+      },
+      "last_successful_connection": {
+        "name": "Letzte erfolgreiche Verbindung"
+      },
+      "active_conversation_requests": {
+        "name": "Aktive Konversationsanfragen"
+      },
+      "last_conversation_duration": {
+        "name": "Dauer der letzten Konversation"
+      },
+      "last_conversation_result": {
+        "name": "Ergebnis der letzten Konversation",
+        "state": {
+          "completed": "Abgeschlossen",
+          "partial": "Teilweise",
+          "failed": "Fehlgeschlagen",
+          "cancelled": "Abgebrochen"
+        }
+      }
+    }
+  },
+  "options": {
+    "error": {
+      "already_configured": "Dieser Hermes-Agent-Endpunkt und dieses Profil sind bereits konfiguriert.",
+      "cannot_connect": "Verbindung zu Hermes Agent nicht möglich. Prüfe Host, Port, Routentyp des Profils und Profil.",
+      "entry_changed": "Dieser Eintrag wurde geändert, während die Verbindung geprüft wurde. Prüfe die aktuellen Werte und versuche es erneut.",
+      "invalid_auth": "Ungültiger API-Schlüssel.",
+      "invalid_host": "Ungültiger Host. Gib nur einen DNS-Namen oder eine IP-Adresse ein, ohne Schema, Pfad, Benutzerinfo, Query oder Fragment.",
+      "invalid_profile": "Ungültiges Profil für den ausgewählten Routentyp. Add-on-Profile bestehen aus Buchstaben, Zahlen und einzelnen Unterstrichen; native Profile bestehen aus Kleinbuchstaben, Zahlen, Bindestrichen und Unterstrichen.",
+      "invalid_profile_route": "Ungültiger Routentyp des Profils. Wähle Home-Assistant-Add-on oder nativen Hermes-Multiplexer.",
+      "unknown": "Ein unerwarteter Fehler ist aufgetreten."
+    },
+    "step": {
+      "init": {
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "profile": "Profil",
+          "profile_route": "Routentyp des Profils",
+          "api_key": "API-Schlüssel",
+          "use_ssl": "HTTPS verwenden",
+          "verify_ssl": "SSL-Zertifikat überprüfen",
+          "prompt": "System-Prompt",
+          "include_exposed_entities": "Freigegebene Entitäten in den Prompt aufnehmen",
+          "context_max_chars": "Maximale Kontextzeichen",
+          "continued_conversation_mode": "Weiter zuhören",
+          "enable_session_reuse": "Hermes-Serversitzungen über kurze Sprachdialoge hinweg wiederverwenden",
+          "request_timeout_seconds": "Anfrage-Timeout (Sekunden)",
+          "stream_timeout_seconds": "Zeitlimit für Streaming-Antworten (Sekunden)",
+          "session_timeout_seconds": "Timeout für die Wiederverwendung von Sprachsitzungen (Sekunden)",
+          "expose_device_context": "Geräte-/Satelliten-Kontext in den Prompt aufnehmen",
+          "speak_only_final_answer": "Nur die endgültige Antwort sprechen (Text vor Tool-Aufrufen verwerfen)",
+          "always_speak_fallback": "Antworten immer über das Fallback-TTS sprechen",
+          "fallback_media_player": "entity_id des Fallback-Mediaplayers",
+          "fallback_tts_engine": "entity_id des Fallback-TTS"
+        },
+        "data_description": {
+          "profile": "Optionaler Routenname. Add-on-Namen bestehen aus Buchstaben, Zahlen und einzelnen Unterstrichen; native Namen folgen den kleingeschriebenen Hermes-Profil-IDs. Leer lassen für die Root-API.",
+          "profile_route": "Das Home-Assistant-Add-on verwendet /profile/<name>; der native Hermes-Multiplexer verwendet /p/<name>. Ein leeres Profil verwendet immer die Root-API.",
+          "api_key": "API-Schlüssel. Native Multiplexer-Routen benötigen den eigenen API-Schlüssel des ausgewählten Profils.",
+          "request_timeout_seconds": "Wie lange auf Hermes gewartet wird. Bei Aufrufen ohne Streaming gilt dies für die gesamte Anfrage; bei gestreamten Antworten ist es die längste erlaubte Pause zwischen Datenblöcken. Erhöhe den Wert für langsame Reasoning-Modelle oder lange Tool-Läufe.",
+          "stream_timeout_seconds": "Harte Obergrenze für die Gesamtdauer einer gestreamten Antwort, unabhängig von der Aktivität. Nie niedriger als der Anfrage-Timeout.",
+          "continued_conversation_mode": "Lege fest, wann Home Assistant nach einer Hermes-Antwort weiter zuhört: nie, immer oder nur, wenn Hermes eine Rückfrage stellt.",
+          "speak_only_final_answer": "Wartet auf die vollständige Antwort und verwirft Text vor den Tool-Fortschrittsereignissen von Hermes. Deaktiviert inkrementelle Sprachausgabe und Text-Streaming. Erfordert, dass Hermes tool_progress_events aktiviert bleibt."
+        }
+      }
+    }
+  }
+}
